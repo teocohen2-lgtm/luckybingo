@@ -1,0 +1,14 @@
+{
+  "name": "lucky-bingo-pro",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Real-time multiplayer Bingo (Node.js + WebSockets)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tools/test-game.js",
+    "loadtest": "node tools/loadtest.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

@@ -1,13 +1,12 @@
 services:
   - type: web
     name: lucky-bingo-pro
-    runtime: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app --workers 1 --threads 30 --timeout 120 --keep-alive 65
+    runtime: node
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
     envVars:
-      - key: SECRET_KEY
-        generateValue: true
-      - key: BINGO_VOICE
-        value: fil-PH-AngeloNeural
-      - key: BINGO_FALLBACK_VOICE
-        value: en-PH-JamesNeural
+      - key: NODE_VERSION
+        value: "22"
+      - key: MAX_PLAYERS
+        value: "50"
